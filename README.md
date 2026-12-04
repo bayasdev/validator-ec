@@ -4,46 +4,45 @@
 
 # validator-ec
 
-Valida cédulas, RUCs y códigos postales ecuatorianos con las reglas que publica el SRI.
+Comprueba una cédula, un RUC o un código postal ecuatoriano antes de guardar el formulario. La validación es local, no necesita conexión y no consulta el catastro del SRI.
 
 [![npm](https://img.shields.io/npm/v/validator-ec)](https://www.npmjs.com/package/validator-ec) [![Descargas](https://img.shields.io/npm/dm/validator-ec)](https://www.npmjs.com/package/validator-ec) [![CI](https://github.com/fiscalbase/validator-ec/actions/workflows/ci.yml/badge.svg)](https://github.com/fiscalbase/validator-ec/actions/workflows/ci.yml) [![Licencia](https://img.shields.io/npm/l/validator-ec)](https://github.com/fiscalbase/validator-ec/blob/main/LICENSE)
 
-```typescript
-import { isCedula, isRUC, parseIdentification } from "validator-ec";
-
-isCedula("1710034065"); // true
-isRUC("1790016919001"); // true
-isRUC("9999999999999"); // false, es el consumidor final
-parseIdentification("1710034060"); // { ok: false, reason: "digito_verificador" }
-```
-
-¿Ya validaste al comprador? [Prueba a facturar el pedido con Fiscalbase](https://fiscalbase.io/api-facturacion-electronica-sri-ecuador?utm_source=validator-ec&utm_medium=readme&utm_campaign=package-banner).
-
-- **Fiel al SRI.** Cada regla cita de dónde sale, y no inventa un dígito verificador que el SRI ya no garantiza.
-- **No rechaza a contribuyentes reales.** Acepta los RUCs de sociedades y entidades públicas que el SRI emite sin cumplir el módulo 11.
-- **Probado con propiedades.** Cientos de casos generados por prueba, contra un oráculo escrito aparte a partir de la regla.
-- **Pequeño.** Sin dependencias, con tipos incluidos, y menos de 1 kB minificado y comprimido.
-- **Publicado con procedencia.** Cada versión sale de GitHub Actions con una declaración de procedencia de npm que puedes verificar.
+[Identificaciones](#leer-una-identificación) · [Códigos postales](#código-postal) · [Reglas del SRI](#las-reglas-y-de-dónde-salen) · [Migración](#desde-la-versión-1)
 
 ## Instalación
 
 ```bash
-pnpm add validator-ec
+npm install validator-ec
 ```
 
-O con `npm install validator-ec`, `yarn add validator-ec` o `bun add validator-ec`.
+O con `pnpm add validator-ec`, `yarn add validator-ec` o `bun add validator-ec`.
 
 Necesita Node.js 22.12 o posterior. Se publica como módulo ES, y `require("validator-ec")` también lo carga. En el navegador funciona con cualquier empaquetador.
 
+## Valida el campo del comprador
+
+Usa un predicado para habilitar el siguiente paso o `parseIdentification` para explicar un error:
+
+```javascript
+import { isCedula, parseIdentification } from "validator-ec";
+
+isCedula("1710034065"); // true
+const resultado = parseIdentification("1710034060");
+if (!resultado.ok) console.log(resultado.reason); // digito_verificador
+```
+
+Un RUC bien formado no demuestra que el contribuyente exista. Si estás construyendo un checkout, [ve cómo emitir la factura del pedido con Fiscalbase](https://fiscalbase.io/api-facturacion-electronica-sri-ecuador?utm_source=validator-ec&utm_medium=readme&utm_campaign=package-integration#peticion).
+
 ## API
 
-Todas las funciones reciben una cadena y nunca lanzan errores.
+Pasa los números como cadenas para conservar los ceros iniciales. Las funciones devuelven un resultado o un booleano; una identificación inválida no lanza una excepción.
 
 ### Leer una identificación
 
 #### `parseIdentification(valor: string): Identification`
 
-Lee una cédula, un RUC o el consumidor final de una vez, y dice qué es o por qué no es válido. Es lo que usan todas las demás funciones, y lo que necesita un formulario para explicar el error.
+Una sola llamada distingue cédula, RUC y consumidor final. En caso de error, lee `reason` para señalar qué parte del dato debe corregir la persona.
 
 ```typescript
 parseIdentification("1710034065"); // { ok: true, kind: "cedula", taxpayer: "persona_natural" }
@@ -83,7 +82,7 @@ taxpayerTypeOf("1790016919001"); // "sociedad_o_extranjero"
 
 ### Una persona, dos identificaciones
 
-El SRI deja que una persona natural compre con su cédula aunque esté inscrita con su RUC. Estas funciones las unen.
+Si tu cliente usó su cédula en una compra y su RUC en otra, compara ambos sin confundirlo con una sociedad.
 
 ```typescript
 cedulaOfRUC("1710034065001"); // "1710034065"
@@ -105,7 +104,7 @@ isZipCode("170102"); // true, Gualea (Quito)
 isZipCode("900003"); // true, Manga del Cura
 ```
 
-Solo comprueba la forma. No hay una lista oficial abierta de los códigos que existen, así que no puede decir si un código existe: para eso, consulta a la Agencia Nacional Postal. Las pruebas comprueban que acepta los 1.225 códigos ecuatorianos que lista [GeoNames](https://www.geonames.org/).
+Un `true` confirma la forma, no la existencia del código. No hay una lista oficial abierta de los códigos que existen, así que no puede decir si un código existe: para eso, consulta a la Agencia Nacional Postal. Las pruebas comprueban que acepta los 1.225 códigos ecuatorianos que lista [GeoNames](https://www.geonames.org/).
 
 ## Las reglas, y de dónde salen
 
@@ -118,6 +117,20 @@ Solo comprueba la forma. No hay una lista oficial abierta de los códigos que ex
 ## Desde la versión 1
 
 La versión 2 cambia algunas respuestas para seguir al SRI. El [registro de cambios](https://github.com/fiscalbase/validator-ec/blob/main/CHANGELOG.md#200) explica cada una y cómo migrar.
+
+## In English
+
+validator-ec validates Ecuadorian cédulas, RUCs (tax IDs) and postal codes with the rules Ecuador's tax authority, the SRI, publishes. It has no dependencies and ships its own types.
+
+```typescript
+import { isCedula, isRUC, parseIdentification } from "validator-ec";
+
+isCedula("1710034065"); // true
+isRUC("1790016919001"); // true
+parseIdentification("1710034060"); // { ok: false, reason: "digito_verificador" }
+```
+
+Function names are English; the values they return use the SRI's Spanish terms (`"persona_natural"`, `"digito_verificador"`), so they match the SRI's own documents. The API reference above applies as written.
 
 ## Contribuir
 
@@ -133,20 +146,6 @@ pnpm build        # compilación
 Las pruebas son propiedades con [Hegel](https://hegel.dev/) contra un oráculo escrito en la propia prueba a partir de la regla del SRI, y cada valor fijo cita de dónde sale. [AGENTS.md](https://github.com/fiscalbase/validator-ec/blob/main/AGENTS.md) tiene las reglas completas.
 
 Para publicar, sube una etiqueta `vX.Y.Z` que coincida con `package.json`: GitHub Actions publica en npm con la publicación de confianza, sin tokens.
-
-## In English
-
-validator-ec validates Ecuadorian cédulas, RUCs (tax IDs) and postal codes with the rules Ecuador's tax authority, the SRI, publishes. It has no dependencies and ships its own types.
-
-```typescript
-import { isCedula, isRUC, parseIdentification } from "validator-ec";
-
-isCedula("1710034065"); // true
-isRUC("1790016919001"); // true
-parseIdentification("1710034060"); // { ok: false, reason: "digito_verificador" }
-```
-
-Function names are English; the values they return use the SRI's Spanish terms (`"persona_natural"`, `"digito_verificador"`), so they match the SRI's own documents. The API reference above applies as written.
 
 ## Licencia
 
