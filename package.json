@@ -22,15 +22,15 @@
     "validar ruc",
     "validator"
   ],
-  "homepage": "https://github.com/bayasdev/validator-ec#readme",
+  "homepage": "https://github.com/fiscalbase/validator-ec#readme",
   "bugs": {
-    "url": "https://github.com/bayasdev/validator-ec/issues"
+    "url": "https://github.com/fiscalbase/validator-ec/issues"
   },
   "license": "Apache-2.0",
   "author": "Victor Bayas",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bayasdev/validator-ec.git"
+    "url": "git+https://github.com/fiscalbase/validator-ec.git"
   },
   "files": [
     "dist",
