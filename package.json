@@ -1,6 +1,6 @@
 {
   "name": "validator-ec",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Validar cédula y RUC de Ecuador según el SRI, y saber por qué fallan. Validate Ecuadorian cédula (cedula) and RUC numbers. TypeScript, sin dependencias.",
   "keywords": [
     "cedula",
@@ -22,7 +22,7 @@
     "validar ruc",
     "validator"
   ],
-  "homepage": "https://github.com/fiscalbase/validator-ec#readme",
+  "homepage": "https://fiscalbase.io/open-source/validator-ec",
   "bugs": {
     "url": "https://github.com/fiscalbase/validator-ec/issues"
   },

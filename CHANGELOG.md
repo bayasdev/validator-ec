@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2.0.2
+
+El README muestra cómo validar el campo del comprador y explica la diferencia entre un RUC bien formado y un contribuyente registrado. La información del paquete enlaza al nuevo repositorio y al sitio de la biblioteca. Las reglas de validación no cambian.
+
 ## 2.0.1
 
 Sin cambios en el código de la librería.
