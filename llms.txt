@@ -21,6 +21,6 @@ Rules worth knowing before using it:
 
 ## Docs
 
-- [README](https://github.com/bayasdev/validator-ec/blob/main/README.md): the full API, with an example for every function and the sources behind each rule (Spanish, with an English quick start)
-- [CHANGELOG](https://github.com/bayasdev/validator-ec/blob/main/CHANGELOG.md): what changed in each version and how to migrate from 1.x to 2.x
+- [README](https://github.com/fiscalbase/validator-ec/blob/main/README.md): the full API, with an example for every function and the sources behind each rule (Spanish, with an English quick start)
+- [CHANGELOG](https://github.com/fiscalbase/validator-ec/blob/main/CHANGELOG.md): what changed in each version and how to migrate from 1.x to 2.x
 - [Type declarations](https://unpkg.com/validator-ec/dist/index.d.ts): every export with its documentation comment
