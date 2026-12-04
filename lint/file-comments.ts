@@ -25,9 +25,9 @@ export const headOf = (
   for (const statement of body) {
     if (statement.type === "ImportDeclaration") {
       lastImport = statement;
-    } else if (
-      !(statement.type === "ExpressionStatement" && "directive" in statement)
-    ) {
+    } else if (!(
+      statement.type === "ExpressionStatement" && "directive" in statement
+    )) {
       break;
     }
   }
