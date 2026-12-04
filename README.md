@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://fiscalbase.io/api-facturacion-electronica-sri-ecuador?utm_source=validator-ec&amp;utm_medium=readme&amp;utm_campaign=package-banner"><img src="https://assets.fiscalbase.io/packages/validator-ec/banner.svg" alt="validator-ec · Fiscalbase" width="100%"></a>
+  <a href="https://fiscalbase.io/open-source/validator-ec"><img src="https://assets.fiscalbase.io/packages/validator-ec/banner.svg" alt="validator-ec · Fiscalbase" width="100%"></a>
 </p>
 
 # validator-ec
@@ -34,7 +34,13 @@ const resultado = parseIdentification("1710034060");
 if (!resultado.ok) console.log(resultado.reason); // digito_verificador
 ```
 
-Un RUC bien formado no demuestra que el contribuyente exista. Si estás construyendo un checkout, [ve cómo emitir la factura del pedido con Fiscalbase](https://fiscalbase.io/api-facturacion-electronica-sri-ecuador?utm_source=validator-ec&utm_medium=readme&utm_campaign=package-integration#peticion).
+Un RUC bien formado no demuestra que el contribuyente exista. Si estás construyendo un checkout, también puedes facturar el pedido con Fiscalbase.
+
+<p align="center">
+  <a href="https://fiscalbase.io/api-facturacion-electronica-sri-ecuador?utm_source=validator-ec&amp;utm_medium=readme&amp;utm_campaign=package-integration#peticion"><img src="https://assets.fiscalbase.io/packages/shared/invoicing-api.svg" alt="Fiscalbase: del pedido en JSON a la factura autorizada por el SRI" width="100%"></a>
+</p>
+
+[Probar la API de facturación en Sandbox](https://fiscalbase.io/api-facturacion-electronica-sri-ecuador?utm_source=validator-ec&utm_medium=readme&utm_campaign=package-integration#peticion).
 
 ## API
 
