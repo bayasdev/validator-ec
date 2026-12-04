@@ -2,8 +2,6 @@
   <a href="https://fiscalbase.io/api-facturacion-electronica-sri-ecuador?utm_source=validator-ec&amp;utm_medium=readme&amp;utm_campaign=package-banner"><img src="https://assets.fiscalbase.io/packages/validator-ec/banner.svg" alt="validator-ec · Fiscalbase" width="100%"></a>
 </p>
 
-[Ver la API de facturación de Fiscalbase](https://fiscalbase.io/api-facturacion-electronica-sri-ecuador?utm_source=validator-ec&utm_medium=readme&utm_campaign=package-banner)
-
 # validator-ec
 
 Valida cédulas, RUCs y códigos postales ecuatorianos con las reglas que publica el SRI.
@@ -18,6 +16,8 @@ isRUC("1790016919001"); // true
 isRUC("9999999999999"); // false, es el consumidor final
 parseIdentification("1710034060"); // { ok: false, reason: "digito_verificador" }
 ```
+
+¿Ya validaste al comprador? [Prueba a facturar el pedido con Fiscalbase](https://fiscalbase.io/api-facturacion-electronica-sri-ecuador?utm_source=validator-ec&utm_medium=readme&utm_campaign=package-banner).
 
 - **Fiel al SRI.** Cada regla cita de dónde sale, y no inventa un dígito verificador que el SRI ya no garantiza.
 - **No rechaza a contribuyentes reales.** Acepta los RUCs de sociedades y entidades públicas que el SRI emite sin cumplir el módulo 11.
